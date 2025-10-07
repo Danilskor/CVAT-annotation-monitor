@@ -1,0 +1,13 @@
+services:
+  cvat-integration:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - CVAT_URL=${CVAT_URL}
+      - CVAT_TOKEN=${CVAT_TOKEN}
+      - CVAT_ORGANIZATION=${CVAT_ORGANIZATION}
+      - MONITOR_POLL_INTERVAL_SECONDS=${MONITOR_POLL_INTERVAL_SECONDS}
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
