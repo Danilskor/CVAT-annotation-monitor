@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 from src.cvat_integration.api_client.client import CVATClient
 from src.cvat_integration.config.settings import (
+    CVAT_EXPORT_FORMAT,
     CVAT_ORGANIZATION,
     CVAT_URL,
     DOWNLOAD_DIR,
@@ -90,7 +91,7 @@ class StatisticsService:
 
     def _download_dataset(self, task_id: int) -> Path:
         zip_path = Path(DOWNLOAD_DIR) / f"task_{task_id}_data.zip"
-        data = self.client.download_task_data(task_id, format="COCO 1.0")
+        data = self.client.download_task_data(task_id, format=CVAT_EXPORT_FORMAT)
         zip_path.write_bytes(data)
         return zip_path
 
