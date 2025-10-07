@@ -5,7 +5,11 @@ from typing import Any, Dict, List, Optional
 
 from cvat_sdk import Client
 
-from src.cvat_integration.config.settings import CVAT_TOKEN, CVAT_URL
+from src.cvat_integration.config.settings import (
+    CVAT_EXPORT_FORMAT,
+    CVAT_TOKEN,
+    CVAT_URL,
+)
 
 
 class CVATClient:
@@ -127,21 +131,24 @@ class CVATClient:
 
         return jobs
 
-    def download_task_data(self, task_id: int, format: str = "COCO 1.0") -> bytes:
+    def download_task_data(self, task_id: int, format: Optional[str] = None) -> bytes:
         """Download the dataset archive for a task in the desired format.
 
         Args:
             task_id: Identifier of the task whose dataset should be downloaded.
-            format: CVAT export format name. Defaults to ``"COCO 1.0"``.
+            format: CVAT export format name. If ``None``, the configured
+                ``CVAT_EXPORT_FORMAT`` is used.
 
         Returns:
             bytes: Binary contents of the exported dataset archive.
         """
         task = self.client.tasks.retrieve(task_id)
 
+        export_format = format or CVAT_EXPORT_FORMAT
+
         with tempfile.TemporaryDirectory() as tmp_dir:
             tmp_path = Path(tmp_dir) / f"task_{task_id}_dataset.zip"
-            task.export_dataset(format_name=format, filename=tmp_path)
+            task.export_dataset(format_name=export_format, filename=tmp_path)
             return tmp_path.read_bytes()
 
 

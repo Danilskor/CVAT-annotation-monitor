@@ -6,7 +6,10 @@
 1. Создайте виртуальное окружение: `python3 -m venv .venv`
 2. Активируйте: `source .venv/bin/activate`
 3. Установите зависимости: `pip install -r requirements.txt`
-4. Настройте переменные окружения (CVAT_URL, CVAT_TOKEN, CVAT_ORGANIZATION, MONITOR_POLL_INTERVAL_SECONDS) в .env файле. Токен должен быть сгенерирован в интерфейсе CVAT и предоставлять доступ к нужным организациям/проектам, а `CVAT_ORGANIZATION` задаёт slug организации (например, `Nuts`). Период фонового мониторинга (`MONITOR_POLL_INTERVAL_SECONDS`) задаётся в секундах и по умолчанию равен 300.
+4. Настройте переменные окружения в `.env` файле:
+	- **Обязательные:** `CVAT_URL`, `CVAT_TOKEN`.
+	- **Опциональные:** `CVAT_ORGANIZATION`, `MONITOR_POLL_INTERVAL_SECONDS` (по умолчанию `300` секунд), `XML_STORAGE_PATH`, `DOWNLOAD_DIR`, `REPORTS_DIR`, `CVAT_EXPORT_FORMAT` (по умолчанию `COCO 1.0`).
+	Токен должен быть сгенерирован в интерфейсе CVAT и предоставлять доступ к нужным организациям/проектам, а `CVAT_ORGANIZATION` задаёт slug организации (например, `Nuts`).
 
 ## Локальный запуск
 - API: `python -m src.cvat_integration.api_gateway`
@@ -29,7 +32,7 @@
 
 ## Docker
 1. `docker build -t cvat-integration .`
-2. `docker run -d --name cvat-integration -p 8000:8000 -e CVAT_URL=... -e CVAT_TOKEN=... -v $(pwd)/data:/app/data cvat-integration`
+2. `docker run -d --name cvat-integration -p 8000:8000 -e CVAT_URL=... -e CVAT_TOKEN=... -e CVAT_ORGANIZATION=... -v $(pwd)/data:/app/data cvat-integration`
 3. Или `docker-compose up` (если установлен).
 
 ## Архитектура

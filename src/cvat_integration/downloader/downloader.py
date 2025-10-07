@@ -3,7 +3,11 @@ from typing import Optional
 
 from src.cvat_integration.api_client.client import CVATClient
 from src.cvat_integration.storage.xml_storage import XMLStorage
-from src.cvat_integration.config.settings import CVAT_ORGANIZATION, DOWNLOAD_DIR
+from src.cvat_integration.config.settings import (
+    CVAT_EXPORT_FORMAT,
+    CVAT_ORGANIZATION,
+    DOWNLOAD_DIR,
+)
 
 
 class DownloaderService:
@@ -31,7 +35,7 @@ class DownloaderService:
                 if not os.path.exists(file_path):
                     try:
                         data = self.client.download_task_data(
-                            task_id, format="COCO 1.0"
+                            task_id, format=CVAT_EXPORT_FORMAT
                         )
                         with open(file_path, "wb") as f:
                             f.write(data)
@@ -50,7 +54,7 @@ class DownloaderService:
         """
         file_path = os.path.join(DOWNLOAD_DIR, f"task_{task_id}_data.zip")
         try:
-            data = self.client.download_task_data(task_id, format="COCO 1.0")
+            data = self.client.download_task_data(task_id, format=CVAT_EXPORT_FORMAT)
             with open(file_path, "wb") as f:
                 f.write(data)
             print(f"Downloaded task {task_id} to {file_path}")
